@@ -30,12 +30,13 @@ while [[ "$#" -gt 0 ]]; do
     shift
 done
 
-REPO="${GITHUB_REPOSITORY:-ffmpeg-builds/ffmpeg-builds}"
+REPO="${GITHUB_REPOSITORY:-sst311212/ffmpeg-builds}"
 REPO="${REPO,,}"
 REGISTRY="${REGISTRY_OVERRIDE:-ghcr.io}"
-BASE_IMAGE="${REGISTRY}/${REPO}/base:latest"
-TARGET_IMAGE="${REGISTRY}/${REPO}/base-${TARGET}:latest"
-IMAGE="${REGISTRY}/${REPO}/${TARGET}-${VARIANT}${ADDINS_STR:+-}${ADDINS_STR}:latest"
+SUFFIX="${DOCKER_TAG_SUFFIX:-${ARCH:+-$ARCH}}"
+BASE_IMAGE="${REGISTRY}/${REPO}/base:latest${SUFFIX}"
+TARGET_IMAGE="${REGISTRY}/${REPO}/base-${TARGET}:latest${SUFFIX}"
+IMAGE="${REGISTRY}/${REPO}/${TARGET}-${VARIANT}${ADDINS_STR:+-}${ADDINS_STR}:latest${SUFFIX}"
 
 ffbuild_ffver() {
     case "$ADDINS_STR" in

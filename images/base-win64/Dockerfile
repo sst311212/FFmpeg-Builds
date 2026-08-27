@@ -1,5 +1,5 @@
-ARG GH_REPO=ghcr.io/ffmpeg-builds/ffmpeg-builds
-ARG BASE_TAG_SUFFIX=
+ARG GH_REPO=ghcr.io/sst311212/ffmpeg-builds
+ARG BASE_TAG_SUFFIX=-x86
 FROM $GH_REPO/base:latest${BASE_TAG_SUFFIX}
 
 RUN --mount=src=ct-ng-config,dst=/.config --mount=src=patches,dst=/patches \
